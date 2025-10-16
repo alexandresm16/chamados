@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Meus Chamados</h2>
+
+  {% if chamados %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Status</th>
+          <th>Data de Criação</th>
+          <th>Detalhes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for chamado in chamados %}
+          <tr>
+            <td>{{ chamado.id }}</td>
+            <td>{{ chamado.titulo }}</td>
+            <td>{{ chamado.status }}</td>
+            <td>{{ chamado.data_criacao|date:"d/m/Y H:i" }}</td>
+            <td><a href="{% url 'detalhe_chamado' chamado.id %}">Ver</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Você não possui chamados cadastrados.</p>
+  {% endif %}
+  
+  <a href="{% url 'criar_chamado' %}" class="btn btn-primary">Abrir Novo Chamado</a>
+</div>
+{% endblock %}

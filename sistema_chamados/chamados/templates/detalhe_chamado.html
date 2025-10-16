@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Detalhe do Chamado #{{ chamado.id }}</h2>
+
+<ul>
+  <li><strong>Título:</strong> {{ chamado.titulo }}</li>
+  <li><strong>Descrição:</strong> {{ chamado.descricao }}</li>
+  <li><strong>Status:</strong> {{ chamado.status }}</li>
+  <li><strong>Data de Criação:</strong> {{ chamado.data_criacao|date:"d/m/Y H:i" }}</li>
+</ul>
+
+<a href="{% url 'meus_chamados' %}">Voltar para meus chamados</a>
+{% endblock %}
